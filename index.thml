@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Paths: Computing - Listening</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .track-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .track-btn {
+            padding: 12px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .track-btn:hover {
+            border-color: #667eea;
+            background: #f5f5f5;
+        }
+
+        .track-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .player-section {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .track-title {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .track-instruction {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-bottom: 15px;
+            height: 35px;
+        }
+
+        .exercise-section {
+            margin-bottom: 30px;
+        }
+
+        .exercise-title {
+            color: #333;
+            font-size: 1.15em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .text-content {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            line-height: 2;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .blank {
+            background: #fff3cd;
+            padding: 5px 12px;
+            border: 2px solid #ffc107;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #856404;
+            position: relative;
+            display: inline-block;
+            min-width: 45px;
+            text-align: center;
+            margin: 0 3px;
+        }
+
+        .blank:hover {
+            background: #ffe69c;
+            transform: scale(1.1);
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .answer-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .blank-label {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 0.95em;
+        }
+
+        .answer-input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: all 0.3s;
+            width: 100%;
+            font-family: 'Courier New', monospace;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .answer-input.correct {
+            border-color: #28a745;
+            background: #f0f9f0;
+        }
+
+        .answer-input.incorrect {
+            border-color: #dc3545;
+            background: #fef0f0;
+        }
+
+        .answer-input.pending {
+            border-color: #ddd;
+            background: #fff;
+        }
+
+        .answer-feedback {
+            font-size: 0.85em;
+            font-weight: 600;
+            min-height: 20px;
+        }
+
+        .feedback.correct {
+            color: #28a745;
+        }
+
+        .feedback.incorrect {
+            color: #dc3545;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .check-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05em;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .check-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .reset-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05em;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reset-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .stats.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .score-text {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .percentage {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .track-selector {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .text-content {
+                font-size: 1em;
+                line-height: 1.8;
+                padding: 15px;
+            }
+
+            .answers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .check-btn, .reset-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎧 Career Paths: Computing</h1>
+            <p>Interactive Listening Exercises</p>
+        </div>
+
+        <div class="track-selector" id="trackSelector"></div>
+
+        <div id="exerciseContainer">
+            <div class="empty-state">
+                <p>👆 Select a track to start listening</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // LİSTENİNG VERİLERİ - 8 BOŞLUK HER BİR TRACK İÇİN
+        const listeningData = {
+            track1: {
+                title: "Track 1: Types of Computers (Page 5)",
+                audioFile: "track-01.mp3",
+                text: `Employee: Good morning! What kinds of documents are often ________ using a word processing program?
+Customer: Well, usually, ________, reports, letters, and emails.
+Employee: I see. Why are templates ________ when creating certain kinds of documents?
+Customer: Because they ________ time and ________ the process easy.
+Employee: That's right! And do you ________ if Word Wizard also makes this ________?
+Customer: Actually, it does! But Word Wizard does more than ________. It ________.`,
+                answers: [
+                    "produced",
+                    "memos",
+                    "helpful",
+                    "save",
+                    "make",
+                    "know",
+                    "possible",
+                    "more than create a simple document"
+                ]
+            },
+            track2: {
+                title: "Track 2: Monitors (Page 7)",
+                audioFile: "track-02.mp3",
+                text: `Clerk: Good morning! What can I help you ________ today?
+Customer: Thanks. I'd like to know the ________ between two computer monitors.
+Clerk: Well, the XR model has a better ________ and excellent ________ control.
+Customer: I bet it's ________ than a ball mouse.
+Clerk: Right. On the ________ hand, the ClearShot model has a faster ________ time.
+Customer: Hmm. ________ a gamer, so that's less important.`,
+                answers: [
+                    "find",
+                    "difference",
+                    "resolution",
+                    "contrast",
+                    "more expensive",
+                    "other",
+                    "response",
+                    "I'm not"
+                ]
+            },
+            track3: {
+                title: "Track 3: Keyboards (Page 9)",
+                audioFile: "track-03.mp3",
+                text: `Employee: Hey Jane – do you have a ________ computer?
+Co-worker: It is. I just got it ________.
+Employee: Is it ________ to use?
+Co-worker: Not at all. I can do everything on the ________, and it's easier to use.
+Employee: Really? Maybe I should get one. I ________ to ________ my old ________.
+Co-worker: Yeah, it's much better. You'll ________.`,
+                answers: [
+                    "new",
+                    "yesterday",
+                    "comfortable",
+                    "tablet",
+                    "need",
+                    "replace",
+                    "laptop",
+                    "like it"
+                ]
+            },
+            track4: {
+                title: "Track 4: Mice (Page 11)",
+                audioFile: "track-04.mp3",
+                text: `Employee: I just ________ a new all-in-one. What's it ________?
+Co-worker: Yeah, we ________ it in. The optical ________ is great. Especially for an ________.
+Employee: What else does it ________?
+Co-worker: Well, it also has a ________ feeder.
+Employee: What else does it have?
+Co-worker: It's ________ helpful for large documents.`,
+                answers: [
+                    "noticed",
+                    "like",
+                    "got",
+                    "resolution",
+                    "all-in-one",
+                    "have",
+                    "high-capacity automatic document",
+                    "pretty"
+                ]
+            },
+            track5: {
+                title: "Track 5: Inside the Computer (Page 13)",
+                audioFile: "track-05.mp3",
+                text: `Have you ever ________ what's inside your computer case? Don't take it ________ – just read on to find ________.
+The hard drive is the main ________ that stores data. A disk drive is for ________ and copying data. The first drives were optical drives, but today we use ________ drives through a USB ________.
+One of the most important parts is the motherboard. It contains the CPU or central ________ and electrical connections.`,
+                answers: [
+                    "wondered",
+                    "apart",
+                    "out",
+                    "part",
+                    "reading",
+                    "removable",
+                    "port",
+                    "processor"
+                ]
+            },
+            track6: {
+                title: "Track 6: Data Storage Devices (Page 15)",
+                audioFile: "track-06.mp3",
+                text: `All memory storage ________ are on ________. Transfer data from desktops to laptops and ________.
+Portable hard drives are 10% ________, too. Store important data before it's ________. Each hard drive has a ________ of 1 TB.
+Consider getting a USB ________ drive. While people tend to use these terms ________, they are different memory storage types.`,
+                answers: [
+                    "devices",
+                    "sale",
+                    "back",
+                    "off",
+                    "lost",
+                    "capacity",
+                    "flash",
+                    "interchangeably"
+                ]
+            },
+            track7: {
+                title: "Track 7: Printers (Page 17)",
+                audioFile: "track-07.mp3",
+                text: `Dear Ms. Bauer,
+Please consider purchasing a new ________ for our office. Our current ________ printer works well. The ink dries ________ and the dpi (dots per inch) is ________.
+A new laser printer is a good ________. They use ________ cartridges instead of ink cartridges. Toner dries faster than ink, so they're ________ messy. Laser printers usually have a higher ________ as well.`,
+                answers: [
+                    "printer",
+                    "inkjet",
+                    "slowly",
+                    "low",
+                    "choice",
+                    "toner",
+                    "less",
+                    "dpi"
+                ]
+            },
+            track8: {
+                title: "Track 8: Scanners (Page 19)",
+                audioFile: "track-08.mp3",
+                text: `Scanners have become ________ tools for the home office. Before you buy, ________ the following.
+The most common scanners are ________. They are easy to use, and can come with a large ________ area. You can even ________ a 3-D object with some flatbeds.
+If you have limited desk ________, consider an ________ machine. This machine will scan, print, and copy. They often have a high ppi (pixels per inch) ________ resolution and high color depth.`,
+                answers: [
+                    "common",
+                    "consider",
+                    "flatbeds",
+                    "scan",
+                    "scan",
+                    "space",
+                    "all-in-one",
+                    "optical"
+                ]
+            },
+            track9: {
+                title: "Track 9: Cameras (Page 21)",
+                audioFile: "track-09.mp3",
+                text: `Are you looking for a new ________ camera?
+You'll find what you ________ at our huge camera sale!
+Our CL-100 model comes with ________ zoom and a high-capacity ________ card. This card uses ________ compression and allows for a high ________ count. This model is discounted twenty ________ – this week only!
+Our KL-100 series uses ________ zoom. It also archives images digitally as JPEG files.`,
+                answers: [
+                    "digital",
+                    "need",
+                    "digital",
+                    "SD",
+                    "image",
+                    "pixel",
+                    "percent",
+                    "optical"
+                ]
+            },
+            track10: {
+                title: "Track 10: Smartphones (Page 23)",
+                audioFile: "track-10.mp3",
+                text: `Congratulations on the ________ of your smartphone!
+Unlike your old ________ phone, this smartphone has improved ________ coverage and the newest ________ features available.
+The ________ makes information simple to access. Simply tap on the ________ on the screen to open them.
+Your smartphone is ________ capable. You can easily access maps and driving ________.`,
+                answers: [
+                    "purchase",
+                    "cell",
+                    "service",
+                    "built-in",
+                    "touchscreen",
+                    "apps",
+                    "GPS",
+                    "directions"
+                ]
+            }
+        };
+
+        let currentTrack = null;
+        let userAnswers = {};
+
+        // Initialize tracks
+        function initializeTracks() {
+            const selector = document.getElementById('trackSelector');
+            Object.keys(listeningData).forEach((key, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'track-btn';
+                btn.textContent = `Track ${index + 1}`;
+                btn.onclick = () => loadTrack(key);
+                selector.appendChild(btn);
+            });
+        }
+
+        // Load track
+        function loadTrack(trackKey) {
+            currentTrack = trackKey;
+            userAnswers = {};
+            
+            // Update button states
+            document.querySelectorAll('.track-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', Object.keys(listeningData)[i] === trackKey);
+            });
+
+            const track = listeningData[trackKey];
+            renderExercise(track);
+        }
+
+        // Render exercise
+        function renderExercise(track) {
+            const container = document.getElementById('exerciseContainer');
+            
+            // Replace blanks with [1], [2], etc.
+            let textWithBlanks = track.text;
+            for (let i = 0; i < track.answers.length; i++) {
+                textWithBlanks = textWithBlanks.replace('________', `<span class="blank">[${i + 1}]</span>`);
+            }
+
+            let html = `
+                <div class="player-section">
+                    <div class="track-title">🎧 ${track.title}</div>
+                    <div class="track-instruction">Listen to the audio and fill in the 8 blanks below. Write the missing words in the input fields.</div>
+                    <audio class="audio-player" controls>
+                        <source src="${track.audioFile}" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+                <div class="exercise-section">
+                    <div class="exercise-title">📝 Fill in the Blanks</div>
+                    <div class="text-content">${textWithBlanks}</div>
+                    
+                    <div class="answers-grid" id="answersGrid">
+            `;
+
+            track.answers.forEach((answer, index) => {
+                html += `
+                    <div class="answer-box">
+                        <label class="blank-label">[${index + 1}]</label>
+                        <input type="text" class="answer-input pending" id="answer-${index}" 
+                               placeholder="Type answer" onkeyup="storeAnswer(${index})">
+                        <div class="answer-feedback" id="feedback-${index}"></div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+
+                    <div class="button-group">
+                        <button class="check-btn" onclick="checkAnswers()">
+                            ✓ Check Answers
+                        </button>
+                        <button class="reset-btn" onclick="resetExercise()">
+                            ↻ Reset
+                        </button>
+                    </div>
+                    <div class="stats" id="stats"></div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // Store answer
+        function storeAnswer(index) {
+            const input = document.getElementById(`answer-${index}`);
+            userAnswers[index] = input.value.toLowerCase().trim();
+        }
+
+        // Check answers
+        function checkAnswers() {
+            const track = listeningData[currentTrack];
+            let correct = 0;
+
+            track.answers.forEach((correctAnswer, index) => {
+                const input = document.getElementById(`answer-${index}`);
+                const feedback = document.getElementById(`feedback-${index}`);
+                const userAnswer = userAnswers[index] || '';
+                const normalizedCorrect = correctAnswer.toLowerCase().trim();
+
+                // Check if answer is correct
+                const isCorrect = userAnswer === normalizedCorrect;
+
+                if (isCorrect) {
+                    input.classList.remove('pending', 'incorrect');
+                    input.classList.add('correct');
+                    feedback.textContent = '✓ Correct!';
+                    feedback.classList.remove('incorrect');
+                    feedback.classList.add('correct');
+                    correct++;
+                } else {
+                    input.classList.remove('pending', 'correct');
+                    input.classList.add('incorrect');
+                    feedback.textContent = `✗ Answer: "${correctAnswer}"`;
+                    feedback.classList.remove('correct');
+                    feedback.classList.add('incorrect');
+                }
+            });
+
+            // Show stats
+            const stats = document.getElementById('stats');
+            const percentage = Math.round((correct / track.answers.length) * 100);
+            stats.innerHTML = `
+                <div class="score-text">${correct} / ${track.answers.length} Correct</div>
+                <div class="percentage">${percentage}% - ${getGrade(percentage)}</div>
+            `;
+            stats.classList.add('show');
+        }
+
+        // Get grade
+        function getGrade(percentage) {
+            if (percentage === 100) return '🌟 Perfect!';
+            if (percentage >= 87) return '😊 Excellent!';
+            if (percentage >= 75) return '👍 Good!';
+            if (percentage >= 60) return '📚 Keep practicing!';
+            return '💪 Try again!';
+        }
+
+        // Reset exercise
+        function resetExercise() {
+            document.querySelectorAll('[id^="answer-"]').forEach((input, index) => {
+                input.value = '';
+                input.classList.remove('correct', 'incorrect');
+                input.classList.add('pending');
+            });
+            document.querySelectorAll('[id^="feedback-"]').forEach(feedback => {
+                feedback.textContent = '';
+            });
+            document.getElementById('stats').classList.remove('show');
+            userAnswers = {};
+        }
+
+        // Initialize on load
+        window.onload = () => {
+            initializeTracks();
+        };
+    </script>
+</body>
+</html>
